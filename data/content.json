@@ -70,11 +70,11 @@
       "title": "Satisficing",
       "category": "process",
       "short": "Stopping once it's good enough.",
-      "description": "Accepting the first "good enough" output and stopping. AI makes it easy to reach 70% quality in seconds, and that 70% looks convincingly done. The last 30% (the refinement, the specificity, the weird detail that makes a chart memorable) is what you skip because the quick version already looks like a deliverable.",
+      "description": "Accepting the first “good enough” output and stopping. AI makes it easy to reach 70% quality in seconds, and that 70% looks convincingly done. The last 30% (the refinement, the specificity, the weird detail that makes a chart memorable) is what you skip because the quick version already looks like a deliverable.",
       "todo": "Set a rule: AI's first output is a draft, never a deliverable. Always do at least one round of refinement where you push beyond what AI gave you. The gap between generated and designed is where your value lives.",
       "icon": "satisficing",
       "references": [
-        { "type": "Original paper", "label": "Bounded rationality leads decision-makers to accept the first "good enough" option rather than seeking the best one. (Simon, 1956)", "url": "https://psycnet.apa.org/record/1957-01985-001" },
+        { "type": "Original paper", "label": "Bounded rationality leads decision-makers to accept the first “good enough” option rather than seeking the best one. (Simon, 1956)", "url": "https://psycnet.apa.org/record/1957-01985-001" },
         { "type": "Randomized trial", "label": "Output quality rose 18% and work was 40% faster — yet almost everyone submitted lightly edited or unedited AI output, averaging just 3.3 minutes of editing. (Noy & Zhang, 2023)", "url": "https://www.science.org/doi/10.1126/science.adh2586" }
       ]
     },
@@ -127,7 +127,7 @@
       "title": "Automation Bias",
       "category": "overtrust",
       "short": "Trusting machine to be always right.",
-      "description": "The tendency to trust the output of an automated system over your own judgment, even when your judgment is right. If AI says "use a stacked bar chart" and your instinct says slope chart, you'll probably go with AI anyway: it's a system, and systems feel objective, whether or not the reasoning holds up.",
+      "description": "The tendency to trust the output of an automated system over your own judgment, even when your judgment is right. If AI says “use a stacked bar chart” and your instinct says slope chart, you'll probably go with AI anyway: it's a system, and systems feel objective, whether or not the reasoning holds up.",
       "todo": "Treat AI suggestions the way you'd treat a junior colleague's suggestion: worth hearing, worth interrogating, never worth accepting without thinking. Your instinct earned its place.",
       "icon": "automation-bias",
       "references": [
@@ -138,7 +138,7 @@
     {
       "id": "looks-right-trap",
       "code": "OT-03",
-      "title": "The "Looks Right" Trap",
+      "title": "The “Looks Right” Trap",
       "category": "overtrust",
       "short": "Familiar isn't the same as accurate.",
       "description": "AI generates a chart that visually resembles something you've seen in the New York Times or the Economist. You feel reassured. But visual resemblance to a credible source doesn't mean the content, encoding, or data behind it is accurate. Familiar form creates false trust.",
@@ -155,8 +155,8 @@
       "title": "Sycophantic Confirmation",
       "category": "overtrust",
       "short": "It just tells you what you want.",
-      "description": "AI tends to agree with you. If you ask "is this a good chart?", it will almost always say yes and list reasons why. That's flattery dressed up as feedback.",
-      "todo": "Prompt for criticism specifically: "What's wrong with this chart? Give me three problems." Or better yet, show your work to a real human who will disagree with you. AI is a bad critic because it wants to please you.",
+      "description": "AI tends to agree with you. If you ask “is this a good chart?”, it will almost always say yes and list reasons why. That's flattery dressed up as feedback.",
+      "todo": "Prompt for criticism specifically: “What’s wrong with this chart? Give me three problems.” Or better yet, show your work to a real human who will disagree with you. AI is a bad critic because it wants to please you.",
       "icon": "sycophantic-confirmation",
       "references": [
         { "type": "Key paper", "label": "LLMs shift their answers to match users' stated views, agreeing with incorrect claims when the user implies they're correct. (Sharma et al., 2023)", "url": "https://arxiv.org/abs/2310.13548" },
@@ -165,17 +165,18 @@
       ]
     },
     {
-      "id": "cognitive-offloading",
+      "id": "cognitive-surrender",
       "code": "DS-01",
-      "title": "Cognitive Offloading",
+      "title": "Cognitive Surrender",
       "category": "deskilling",
-      "short": "Letting it think so you don't have to.",
-      "description": "When a tool can think for you, you stop thinking for yourself. If AI suggests chart types, you stop considering alternatives. If AI writes the annotation, you stop forming your own interpretation. The parts of your brain that do that work get quieter. You haven't lost the ability. You've stopped practising it.",
-      "todo": "Form your own opinion before you ask AI for one. Sketch three chart ideas by hand before prompting. Write your headline before generating one. Use AI to expand your thinking, not replace it.",
-      "icon": "cognitive-offloading",
+      "short": "You ask before you’ve tried.",
+      "description": "Cognitive offloading is using tools to extend your capacity — normal, even useful. Cognitive deferral is habitually routing decisions to AI before forming your own view. Cognitive surrender is what comes next: you stop forming views. You no longer sketch a direction before prompting; you no longer draft a headline before generating. AI supplies the starting point; you evaluate whether it feels roughly right. That evaluation gets lighter each time. The parts of your brain that do this work get quieter. You haven’t lost the ability. You’ve stopped making the attempt.",
+      "todo": "Make the attempt before you open the prompt. Form your read on the data before asking AI for one. Sketch chart options by hand; write your headline before generating one. Arrive at AI with something to push back against, not an empty prompt waiting to be filled.",
+      "icon": "cognitive-surrender",
       "references": [
         { "type": "Seminal paper", "label": "Humans routinely offload cognitive work onto external tools and environments, reducing internal processing over time. (Risko & Gilbert, 2016)", "url": "https://pubmed.ncbi.nlm.nih.gov/27542527/" },
-        { "type": "CHI study", "label": "Higher confidence in AI predicted less critical thinking across 936 on-the-job AI uses — people off-loaded scrutiny alongside effort. (Lee et al., 2025)", "url": "https://dl.acm.org/doi/10.1145/3706598.3713778" }
+        { "type": "CHI study", "label": "Higher confidence in AI predicted less critical thinking across 936 on-the-job AI uses — people off-loaded scrutiny alongside effort. (Lee et al., 2025)", "url": "https://dl.acm.org/doi/10.1145/3706598.3713778" },
+        { "type": "Practitioner essay", "label": "How do you maintain critical thinking when AI agents do the actual work? (Osmani, 2026)", "url": "https://x.com/addyosmani/status/2117512471930167377" }
       ]
     },
     {
@@ -184,7 +185,7 @@
       "title": "Skill Atrophy",
       "category": "deskilling",
       "short": "Muscles you stopped using fade away.",
-      "description": "Cognitive offloading, but over months and years. If you always let AI handle colour selection, data wrangling, or code, your own ability to do those things deteriorates. The real risk: when AI gets it wrong, you no longer have the skill to notice.",
+      "description": "Cognitive surrender taken further, over months and years. If you always let AI handle colour selection, data wrangling, or code, your own ability to do those things deteriorates. The real risk: when AI gets it wrong, you no longer have the skill to notice.",
       "todo": "Keep a short list of skills you refuse to delegate fully. Do them by hand regularly, even when AI could do them faster. Treat it like physical exercise: the point is capacity, not efficiency.",
       "icon": "skill-atrophy",
       "references": [
@@ -198,7 +199,7 @@
       "title": "Creative Learned Helplessness",
       "category": "deskilling",
       "short": "Forgetting you can start from nothing.",
-      "description": "After relying on AI for ideation repeatedly, you start to believe you can't generate ideas on your own. "I'm not the creative one, AI is." This is a self-reinforcing loop: the less you try, the more you feel you need AI, the less you try. Particularly dangerous for students still building creative confidence.",
+      "description": "After relying on AI for ideation repeatedly, you start to believe you can't generate ideas on your own. “I’m not the creative one, AI is.” This is a self-reinforcing loop: the less you try, the more you feel you need AI, the less you try. Particularly dangerous for students still building creative confidence.",
       "todo": "Start every project with your own ideas, even bad ones, even half-formed ones, before opening any AI tool. Protect the habit of generating from scratch. You can always use AI later. But the ability to start from nothing is yours to lose.",
       "icon": "creative-learned-helplessness",
       "references": [
@@ -212,8 +213,8 @@
       "code": "AC-01",
       "title": "The Black Box Excuse",
       "category": "accountability",
-      "short": ""AI did it" isn't a defence.",
-      "description": ""I don't know why AI did that" becomes a way to avoid responsibility for your own design decisions. If a chart misleads, you point to the tool. But your name is on the work. You chose to use the output. You chose not to verify. "AI made it" is an admission that you gave up editorial control, not a defence.",
+      "short": "“AI did it” isn’t a defence.",
+      "description": "“I don’t know why AI did that” becomes a way to avoid responsibility for your own design decisions. If a chart misleads, you point to the tool. But your name is on the work. You chose to use the output. You chose not to verify. “AI made it” is an admission that you gave up editorial control, not a defence.",
       "todo": "If you can't explain every choice in your chart, from the encoding to the scale to the annotation, it's not ready to publish. Own every pixel, even the ones AI placed there. Especially those.",
       "icon": "black-box-excuse",
       "references": [

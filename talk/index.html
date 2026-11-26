@@ -707,7 +707,7 @@
 <div class="progress-bar" id="progress-bar"></div>
 
 <!-- Slide counter -->
-<div class="counter" id="counter" aria-live="polite">1 / 17</div>
+<div class="counter" id="counter" aria-live="polite">1 / 21</div>
 
 <!-- Keyboard hint -->
 <div class="key-hint" aria-hidden="true">
@@ -1222,13 +1222,21 @@
                 || (current === 4 && index === 5) || (current === 5 && index === 4);
     isAnimating = true;
     current = index;
-    if (noAnim) track.style.transition = 'none';
+    if (noAnim) {
+      // Commit transition:none to the rendered style BEFORE changing transform,
+      // otherwise the browser never sees it and animates the jump anyway.
+      track.style.transition = 'none';
+      void track.offsetWidth;
+    }
     track.style.transform = `translateX(${-current * 100}%)`;
     counter.textContent = `${current + 1} / ${TOTAL}`;
     progress.style.width = `${((current + 1) / TOTAL) * 100}%`;
     dots.forEach((d, i) => d.classList.toggle('active', i === current));
     if (noAnim) {
-      requestAnimationFrame(() => { track.style.transition = ''; isAnimating = false; });
+      // Commit the jump itself, then restore the transition for later moves.
+      void track.offsetWidth;
+      track.style.transition = '';
+      isAnimating = false;
     } else {
       setTimeout(() => { isAnimating = false; }, 460);
     }

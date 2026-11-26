@@ -75,11 +75,170 @@ Default `--accent` falls back to `var(--ink)` (white). The stripe is `10px` tall
 
 ## Moth mark (Slide 1)
 
-The moth on the title slide is an `<img>` tag pointing at `../data/moth-icon.svg`. The SVG has an opaque background rect, so a CSS mask approach does **not** work (the rect makes the entire mask area solid). Use `<img>` only.
+The moth on the title slide is an `<img>` tag pointing at the **local** `moth-icon.svg` (a copy inside the `talk/` folder). The SVG has an opaque background rect, so a CSS mask approach does **not** work (the rect makes the entire mask area solid). Use `<img>` only.
 
 ```html
-<img class="moth-mark" src="../data/moth-icon.svg" role="img" alt="AI Traps moth mark">
+<img class="moth-mark" src="moth-icon.svg" role="img" alt="AI Traps moth mark">
 ```
+
+---
+
+## Spectrum layout (`.slide--spectrum`)
+
+A horizontal spectrum line with labelled emoji dots. Used for the audience "where do you stand?" slides (slides 2–3).
+
+### HTML structure
+
+```html
+<section class="slide slide--spectrum">
+  <div class="stripe" style="--accent: var(--cat-output)"></div>
+  <div class="slide__body">
+    <h2 class="slide-heading">Slide heading</h2>
+    <div class="spectrum">
+      <div class="spectrum__track"></div>
+      <div class="spectrum__point" style="--pos: 0%">
+        <div class="spectrum__dot">🤮</div>
+        <span class="spectrum__label">Anti-AI</span>
+      </div>
+      <!-- repeat for each point -->
+    </div>
+  </div>
+</section>
+```
+
+Each `.spectrum__point` is absolutely positioned along the track via `--pos` (0%–100%). The dot sits centred on the line; the label hangs below.
+
+### Key CSS
+
+```css
+.spectrum__point {
+  position: absolute;
+  top: 50%;
+  left: var(--pos);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.spectrum__dot {
+  width: 72px; height: 72px;
+  margin-top: -36px;          /* centres dot on the track line */
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; line-height: 1;
+}
+```
+
+### Instant reveal transitions
+
+Slides 2→3 (spectrum with 2 points → spectrum with 4 points) use an **instant** (no-animation) transition so the line appears to gain points rather than the whole slide sliding in. This is handled in `goTo()` via a `noAnim` flag.
+
+---
+
+## Progressive reveal slides
+
+Some consecutive slides show the same content with more items revealed. Transitions between them are instant (no slide animation). Currently used for:
+
+- **Bio slides (3 slides):** 2016–2020 only → 2016–2023 → full timeline
+- **Spectrum slides (2 slides):** 2 endpoints → 4 points
+
+### Instant transition logic in `goTo()`
+
+```js
+const noAnim = (current === 1 && index === 2) || (current === 2 && index === 1)
+            || (current === 3 && index === 4) || (current === 4 && index === 3)
+            || (current === 4 && index === 5) || (current === 5 && index === 4);
+
+if (noAnim) track.style.transition = 'none';
+track.style.transform = `translateX(${-index * 100}%)`;
+if (noAnim) {
+  requestAnimationFrame(() => { track.style.transition = ''; isAnimating = false; });
+} else {
+  setTimeout(() => { isAnimating = false; }, 460);
+}
+```
+
+Update the `noAnim` pairs whenever reveal slides are added or reordered.
+
+---
+
+## Bio timeline reveal
+
+The bio is split across 3 slides. Items not yet revealed show a **dimmed year only** (no event text):
+
+```html
+<!-- Dimmed / not-yet-revealed item -->
+<div class="timeline-item">
+  <span class="timeline-year" style="opacity:0.3">2025</span>
+  <span class="timeline-event"></span>
+</div>
+
+<!-- Visible item -->
+<div class="timeline-item">
+  <span class="timeline-year">2025</span>
+  <span class="timeline-event">AI-powered art installation collab for Kochi Biennale</span>
+</div>
+```
+
+**Important:** `align-items: flex-start` (not `baseline`) on `.timeline-item`, with matching `font-size` and `line-height` on both `.timeline-year` and `.timeline-event`, keeps year positions stable across reveal slides regardless of whether the adjacent event text is present.
+
+---
+
+## Background paintings on quote slides
+
+Three quote slides have full-width background paintings at 30% opacity. The image sits behind the text using z-index stacking.
+
+### HTML structure
+
+```html
+<section class="slide slide--quote">
+  <div class="stripe" ...></div>
+  <div class="slide-bg">
+    <img src="images/blacksmith.jpg" alt="" aria-hidden="true"
+         style="transform: translateY(10%)">  <!-- optional vertical offset -->
+  </div>
+  <p class="slide-bg-attr">Woodcut by Jost Amman (1568)</p>
+  <div class="slide__body">
+    <!-- quote content -->
+  </div>
+</section>
+```
+
+### Key CSS
+
+```css
+.slide--quote .slide-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center;
+  pointer-events: none; z-index: 0;
+}
+.slide--quote .slide-bg img {
+  width: 100%; height: auto;
+  display: block; opacity: 0.3;
+}
+/* text must be above the image */
+.slide--quote .slide__body { position: relative; z-index: 1; }
+
+.slide--quote .slide-bg-attr {
+  position: absolute;
+  bottom: clamp(1rem, 2.5vh, 1.75rem);
+  right: clamp(1rem, 2.5vw, 2rem);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: #fff; opacity: 0.5;
+  z-index: 1; letter-spacing: 0.04em;
+}
+```
+
+Use `style="transform: translateY(N%)"` on the `<img>` to shift the image vertically per slide (positive = down). Current offsets: blacksmith 0%, prince +10%, tailor +10%.
+
+---
+
+## Quote attribution colours
+
+Quote author name uses `color: #CCC`; source/publication uses `color: #BBB` (slightly dimmer). Apply inline on the relevant `<span>` elements inside `.quote-attr`.
 
 ---
 

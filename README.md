@@ -36,7 +36,7 @@ Vanilla HTML/CSS/JS, no frameworks, no build step. Single self-contained HTML fi
 1. Output Risks (3): Aesthetic Homogenisation, Context Collapse, Data Hallucination
 1. Process Distortion (4): Anchoring, Satisficing, Prompt Fixation, Speed–Quality Confusion
 1. Overtrust (4): Competence Illusion, Automation Bias, The "Looks Right" Trap, Sycophantic Confirmation
-1. Deskilling (3): Cognitive Offloading, Skill Atrophy, Creative Learned Helplessness
+1. Deskilling (3): Cognitive Surrender, Skill Atrophy, Creative Learned Helplessness
 1. Accountability (2): The Black Box Excuse, Attribution Erosion
 
 ## Version history

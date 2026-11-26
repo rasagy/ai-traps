@@ -265,6 +265,7 @@ Body content…
 |---|---|---|
 | `title` | `.slide--title` | Big hero title, moth mark, subtitle, byline |
 | `bio` | `.slide--bio` | Heading + timeline list (year, event, optional `current` marker) |
+| `spectrum` | `.slide--spectrum` | Heading + horizontal spectrum line with emoji dots |
 | `quote` | `.slide--quote` | Full-bleed blockquote with attribution |
 | `overview` | `.slide--overview` | Intro text + multi-row list (`name \| tagline \| count`) |
 | `section` | `.slide--section` | Category name + large accent stripe — section transition slide |
@@ -317,13 +318,40 @@ The HTML structure Claude generates from this:
 </section>
 ```
 
+### spectrum layout
+
+Each row is `emoji Label | position%`. Position is a percentage along the track (0% = left, 100% = right):
+
+```markdown
+# Where do you stand on the AI spectrum? [layout: spectrum] [accent: ink]
+- 🤮 Anti-AI | 0%
+- 😍 Pro-AI | 100%
+```
+
+Add `[reveal]` to mark this slide as the second in an instant-transition reveal pair (the previous slide should have fewer points and the same heading).
+
 ### bio timeline
 
-List items become `.timeline-item` rows. Mark the current/last item with `(current)`:
+List items become `.timeline-item` rows. Mark the current/last item with `(current)`. For progressive reveal slides, add `[reveal: N/total]` and use `(dimmed)` for items not yet shown:
 
 ```
-- 2026 (current): Multiple AI workshops & courses
+- 2026 (current): Conducted AI workshops & lead AI adoption at work
+- 2025: (dimmed)
 ```
+
+Consecutive bio reveal slides (and spectrum reveal pairs) use instant transitions — update the `noAnim` pairs in `goTo()` when these slide indices change.
+
+### quote with background image
+
+Add `[bg: filename.jpg]` to place a painting behind the quote at 30% opacity. Use `[bg-offset: N%]` to shift the image down from centre (positive = down):
+
+```markdown
+# "Quote text." [layout: quote] [accent: process] [bg: blacksmith.jpg]
+— Author (Source, Year)
+Painter credit: Woodcut by Jost Amman (1568)
+```
+
+The `Painter credit:` line becomes the `.slide-bg-attr` attribution text in the bottom-right corner.
 
 ### Syncing to index.html
 

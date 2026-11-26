@@ -474,6 +474,29 @@
       line-height: 1;
     }
 
+    /* Names-only variant: taglines hidden, layer names at double size.
+       Used on the overview slide; the recap slide keeps the full list. */
+    .layers-list--names-only .layer-tagline {
+      display: none;
+    }
+
+    .layers-list--names-only .layer-name {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+    }
+
+    .layers-list--names-only .layer-accent {
+      width: 6px;
+      height: clamp(2.4rem, 5.5vw, 3.75rem);
+    }
+
+    .layers-list--names-only .layer-count {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+    }
+
+    .layers-list--names-only .layer-row {
+      padding: clamp(0.8rem, 2vh, 1.4rem) 0;
+    }
+
     /* ───────────────────────────────────────────
        COLUMNS LAYOUT
     ─────────────────────────────────────────── */
@@ -707,7 +730,7 @@
 <div class="progress-bar" id="progress-bar"></div>
 
 <!-- Slide counter -->
-<div class="counter" id="counter" aria-live="polite">1 / 21</div>
+<div class="counter" id="counter" aria-live="polite">1 / 22</div>
 
 <!-- Keyboard hint -->
 <div class="key-hint" aria-hidden="true">
@@ -738,6 +761,7 @@
   <button class="dot" aria-label="Slide 15: Quote: Accountability"></button>
   <button class="dot" aria-label="Slide 16: Accountability"></button>
   <button class="dot" aria-label="Slide 17: Ivan Illich quote"></button>
+  <button class="dot" aria-label="Slide 21: AI Traps overview recap"></button>
   <button class="dot" aria-label="Slide 18: Closing"></button>
 </nav>
 
@@ -816,7 +840,7 @@
     <section class="slide slide--bio" aria-label="Slide 4: About Rasagy intro">
       <div class="stripe" style="--accent: var(--cat-output)"></div>
       <div class="slide__body">
-        <h2 class="slide-heading">Hi,<br>I'm Rasagy.</h2>
+        <h2 class="slide-heading">Hi, I’m Rasagy.<br>I love<br>ML/AI.</h2>
         <nav class="timeline" aria-label="Timeline">
           <div class="timeline-item">
             <span class="timeline-year">2016–20</span>
@@ -845,7 +869,7 @@
     <section class="slide slide--bio" aria-label="Slide 4: About Rasagy">
       <div class="stripe" style="--accent: var(--cat-output)"></div>
       <div class="slide__body">
-        <h2 class="slide-heading">Hi,<br>I'm Rasagy.</h2>
+        <h2 class="slide-heading">Hi, I’m Rasagy.<br>I’ll never<br>use AI.</h2>
         <nav class="timeline" aria-label="Timeline">
           <div class="timeline-item">
             <span class="timeline-year">2016–20</span>
@@ -877,7 +901,7 @@
     <section class="slide slide--bio" aria-label="Slide 5: About Rasagy continued">
       <div class="stripe" style="--accent: var(--cat-output)"></div>
       <div class="slide__body">
-        <h2 class="slide-heading">Hi,<br>I'm Rasagy.</h2>
+        <h2 class="slide-heading">Hi, I’m Rasagy.<br>I’m cautiously<br>optimistic about AI.</h2>
         <nav class="timeline" aria-label="Timeline">
           <div class="timeline-item">
             <span class="timeline-year">2016–20</span>
@@ -910,7 +934,7 @@
     <!-- ── SLIDE 3: QUOTE ── -->
     <section class="slide slide--quote" aria-label="Slide 3: Thoreau quote">
       <div class="stripe" style="--accent: var(--cat-process)"></div>
-      <div class="slide-bg"><img src="blacksmith.jpg" alt=""></div>
+      <div class="slide-bg"><img src="blacksmith.jpg" alt="" style="transform: translateY(5%)"></div>
       <span class="slide-bg-attr">Woodcut by Jost Amman (1568)</span>
       <div class="slide__body">
         <blockquote>
@@ -931,7 +955,7 @@
           <strong>16 concepts</strong> everyone who designs with AI should know.
           Across 5 layers:
         </p>
-        <ul class="layers-list" aria-label="The 5 layers">
+        <ul class="layers-list layers-list--names-only" aria-label="The 5 layers">
           <li class="layer-row" style="--row-accent: var(--cat-output)">
             <div class="layer-accent"></div>
             <div class="layer-text">
@@ -1040,7 +1064,7 @@
           </div>
           <div class="col-item">
             <h3 class="col-title">Speed&ndash;Quality Confusion</h3>
-            <p class="col-body">Fast and good aren&rsquo;t the same thing.</p>
+            <p class="col-body">Done fast isn&rsquo;t done well.</p>
           </div>
         </div>
       </div>
@@ -1073,7 +1097,7 @@
           </div>
           <div class="col-item">
             <h3 class="col-title">The &ldquo;Looks Right&rdquo; Trap</h3>
-            <p class="col-body">Familiar isn&rsquo;t the same as accurate.</p>
+            <p class="col-body">You recognise the style. You didn&rsquo;t check the numbers.</p>
           </div>
           <div class="col-item">
             <h3 class="col-title">Sycophantic Confirmation</h3>
@@ -1117,7 +1141,7 @@
         <p class="col-subtitle">You lose abilities you need.</p>
         <div class="col-grid" data-cols="3" style="--accent: var(--cat-deskilling)">
           <div class="col-item">
-            <h3 class="col-title">Cognitive Offloading</h3>
+            <h3 class="col-title">Cognitive Surrender</h3>
             <p class="col-body">Letting it think so you don&rsquo;t have to.</p>
           </div>
           <div class="col-item">
@@ -1151,7 +1175,7 @@
         <div class="col-grid" data-cols="2" style="--accent: var(--cat-accountability)">
           <div class="col-item">
             <h3 class="col-title">The Black Box Excuse</h3>
-            <p class="col-body">&ldquo;AI did it&rdquo; isn&rsquo;t a defence.</p>
+            <p class="col-body">Someone still signs off. That&rsquo;s you.</p>
           </div>
           <div class="col-item">
             <h3 class="col-title">Attribution Erosion</h3>
@@ -1174,6 +1198,59 @@
             <span style="color:#BBB">Tools for Conviviality, 1973</span>
           </footer>
         </blockquote>
+      </div>
+    </section>
+
+    <!-- ── SLIDE 21: TRAPS OVERVIEW (RECAP) ── -->
+    <section class="slide slide--overview" aria-label="Slide 21: AI Traps overview recap">
+      <div class="stripe" style="--accent: var(--cat-deskilling)"></div>
+      <div class="slide__body">
+        <p class="overview-intro">
+          <strong>16 concepts</strong> everyone who designs with AI should know.
+          Across 5 layers:
+        </p>
+        <ul class="layers-list" aria-label="The 5 layers">
+          <li class="layer-row" style="--row-accent: var(--cat-output)">
+            <div class="layer-accent"></div>
+            <div class="layer-text">
+              <span class="layer-name">Output Risks</span>
+              <span class="layer-tagline">What comes out is compromised.</span>
+            </div>
+            <span class="layer-count">3</span>
+          </li>
+          <li class="layer-row" style="--row-accent: var(--cat-process)">
+            <div class="layer-accent"></div>
+            <div class="layer-text">
+              <span class="layer-name">Process Distortion</span>
+              <span class="layer-tagline">Your workflow gets warped.</span>
+            </div>
+            <span class="layer-count">4</span>
+          </li>
+          <li class="layer-row" style="--row-accent: var(--cat-overtrust)">
+            <div class="layer-accent"></div>
+            <div class="layer-text">
+              <span class="layer-name">Overtrust</span>
+              <span class="layer-tagline">You believe AI more than you should.</span>
+            </div>
+            <span class="layer-count">4</span>
+          </li>
+          <li class="layer-row" style="--row-accent: var(--cat-deskilling)">
+            <div class="layer-accent"></div>
+            <div class="layer-text">
+              <span class="layer-name">Deskilling</span>
+              <span class="layer-tagline">You lose abilities you need.</span>
+            </div>
+            <span class="layer-count">3</span>
+          </li>
+          <li class="layer-row" style="--row-accent: var(--cat-accountability)">
+            <div class="layer-accent"></div>
+            <div class="layer-text">
+              <span class="layer-name">Accountability</span>
+              <span class="layer-tagline">No one is responsible for anything.</span>
+            </div>
+            <span class="layer-count">2</span>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -1211,7 +1288,7 @@
   const tapPrev   = document.getElementById('tap-prev');
   const tapNext   = document.getElementById('tap-next');
 
-  const TOTAL = 21;
+  const TOTAL = 22;
   let current = 0;
   let isAnimating = false;
 

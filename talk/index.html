@@ -279,6 +279,62 @@
     }
 
     /* ───────────────────────────────────────────
+       SLIDE 2b — SPECTRUM
+    ─────────────────────────────────────────── */
+    .slide--spectrum .slide__body {
+      justify-content: center;
+    }
+
+    .spectrum {
+      width: 100%;
+      padding: 0 1rem;
+      margin-top: clamp(2rem, 6vh, 4rem);
+    }
+
+    .spectrum__track {
+      position: relative;
+      height: 2px;
+      background: var(--ink-faint);
+      margin: clamp(3rem, 7vh, 5rem) 0 clamp(2.5rem, 6vh, 4.5rem);
+    }
+
+    .spectrum__point {
+      position: absolute;
+      top: 50%;
+      left: var(--pos);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .spectrum__dot {
+      width: 48px;
+      height: 48px;
+      margin-top: -24px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .spectrum__label {
+      margin-top: clamp(0.9rem, 2vh, 1.25rem);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    /* ───────────────────────────────────────────
        SLIDE 3 — QUOTE
     ─────────────────────────────────────────── */
     .slide--quote .slide__body {
@@ -629,22 +685,23 @@
 <!-- Navigation dots -->
 <nav class="nav-dots" aria-label="Slide navigation">
   <button class="dot active" aria-label="Slide 1: Title"></button>
-  <button class="dot" aria-label="Slide 2: AI spectrum"></button>
-  <button class="dot" aria-label="Slide 3: About Rasagy"></button>
-  <button class="dot" aria-label="Slide 4: Quote: Thoreau"></button>
-  <button class="dot" aria-label="Slide 5: Traps overview"></button>
-  <button class="dot" aria-label="Slide 6: Quote: Output Risks"></button>
-  <button class="dot" aria-label="Slide 7: Output Risks"></button>
-  <button class="dot" aria-label="Slide 8: Quote: Process Distortion"></button>
-  <button class="dot" aria-label="Slide 9: Process Distortion"></button>
-  <button class="dot" aria-label="Slide 10: Quote: Overtrust"></button>
-  <button class="dot" aria-label="Slide 11: Overtrust"></button>
-  <button class="dot" aria-label="Slide 12: Quote: Deskilling"></button>
-  <button class="dot" aria-label="Slide 13: Deskilling"></button>
-  <button class="dot" aria-label="Slide 14: Quote: Accountability"></button>
-  <button class="dot" aria-label="Slide 15: Accountability"></button>
-  <button class="dot" aria-label="Slide 16: Ivan Illich quote"></button>
-  <button class="dot" aria-label="Slide 17: Closing"></button>
+  <button class="dot" aria-label="Slide 2: AI spectrum question"></button>
+  <button class="dot" aria-label="Slide 3: AI spectrum positions"></button>
+  <button class="dot" aria-label="Slide 4: About Rasagy"></button>
+  <button class="dot" aria-label="Slide 5: Quote: Thoreau"></button>
+  <button class="dot" aria-label="Slide 6: Traps overview"></button>
+  <button class="dot" aria-label="Slide 7: Quote: Output Risks"></button>
+  <button class="dot" aria-label="Slide 8: Output Risks"></button>
+  <button class="dot" aria-label="Slide 9: Quote: Process Distortion"></button>
+  <button class="dot" aria-label="Slide 10: Process Distortion"></button>
+  <button class="dot" aria-label="Slide 11: Quote: Overtrust"></button>
+  <button class="dot" aria-label="Slide 12: Overtrust"></button>
+  <button class="dot" aria-label="Slide 13: Quote: Deskilling"></button>
+  <button class="dot" aria-label="Slide 14: Deskilling"></button>
+  <button class="dot" aria-label="Slide 15: Quote: Accountability"></button>
+  <button class="dot" aria-label="Slide 16: Accountability"></button>
+  <button class="dot" aria-label="Slide 17: Ivan Illich quote"></button>
+  <button class="dot" aria-label="Slide 18: Closing"></button>
 </nav>
 
 <!-- Tap zones -->
@@ -660,7 +717,7 @@
       <div class="stripe" style="--accent: var(--cat-process)"></div>
       <div class="slide__body">
         <div class="title-lockup">
-          <img class="moth-mark" src="../data/moth-icon.svg" role="img" alt="AI Traps moth mark">
+          <img class="moth-mark" src="moth-icon.svg" role="img" alt="AI Traps moth mark">
         </div>
         <h1 class="hero-title">AI Traps</h1>
         <p class="hero-subtitle">
@@ -670,33 +727,55 @@
       </div>
     </section>
 
-    <!-- ── SLIDE 2: SPECTRUM ── -->
-    <section class="slide slide--bio" aria-label="Slide 2: AI spectrum">
+    <!-- ── SLIDE 2: SPECTRUM (endpoints only) ── -->
+    <section class="slide slide--spectrum" aria-label="Slide 2: AI spectrum question">
       <div class="stripe" style="--accent: var(--ink)"></div>
       <div class="slide__body">
         <h2 class="slide-heading">Where do you stand<br>on the AI spectrum?</h2>
-        <nav class="timeline" aria-label="AI spectrum">
-          <div class="timeline-item">
-            <span class="timeline-year">Anti-AI</span>
-            <span class="timeline-event">Don't want to use it</span>
+        <div class="spectrum" role="img" aria-label="Spectrum from Anti-AI to Pro-AI">
+          <div class="spectrum__track">
+            <div class="spectrum__point" style="--pos: 0%">
+              <div class="spectrum__dot">🤮</div>
+              <span class="spectrum__label">Anti-AI</span>
+            </div>
+            <div class="spectrum__point" style="--pos: 100%">
+              <div class="spectrum__dot">😍</div>
+              <span class="spectrum__label">Pro-AI</span>
+            </div>
           </div>
-          <div class="timeline-item">
-            <span class="timeline-year">AI Skeptic</span>
-            <span class="timeline-event">Not confident in AI's promises</span>
-          </div>
-          <div class="timeline-item">
-            <span class="timeline-year">AI Curious</span>
-            <span class="timeline-event">Trying to explore what's possible</span>
-          </div>
-          <div class="timeline-item">
-            <span class="timeline-year">Pro-AI</span>
-            <span class="timeline-event">Love using it</span>
-          </div>
-        </nav>
+        </div>
       </div>
     </section>
 
-    <!-- ── SLIDE 3: BIO ── -->
+    <!-- ── SLIDE 3: SPECTRUM (with middle points) ── -->
+    <section class="slide slide--spectrum" aria-label="Slide 3: AI spectrum positions">
+      <div class="stripe" style="--accent: var(--ink)"></div>
+      <div class="slide__body">
+        <h2 class="slide-heading">Where do you stand<br>on the AI spectrum?</h2>
+        <div class="spectrum" role="img" aria-label="Spectrum: Anti-AI, AI Skeptic, AI Curious, Pro-AI">
+          <div class="spectrum__track">
+            <div class="spectrum__point" style="--pos: 0%">
+              <div class="spectrum__dot">🤮</div>
+              <span class="spectrum__label">Anti-AI</span>
+            </div>
+            <div class="spectrum__point" style="--pos: 33%">
+              <div class="spectrum__dot">🧐</div>
+              <span class="spectrum__label">AI Skeptic</span>
+            </div>
+            <div class="spectrum__point" style="--pos: 67%">
+              <div class="spectrum__dot">🤔</div>
+              <span class="spectrum__label">AI Curious</span>
+            </div>
+            <div class="spectrum__point" style="--pos: 100%">
+              <div class="spectrum__dot">😍</div>
+              <span class="spectrum__label">Pro-AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SLIDE 4: BIO ── -->
     <section class="slide slide--bio" aria-label="Slide 3: About Rasagy">
       <div class="stripe" style="--accent: var(--cat-output)"></div>
       <div class="slide__body">
@@ -1014,19 +1093,25 @@
   const tapPrev   = document.getElementById('tap-prev');
   const tapNext   = document.getElementById('tap-next');
 
-  const TOTAL = 17;
+  const TOTAL = 18;
   let current = 0;
   let isAnimating = false;
 
   function goTo(index) {
     if (index < 0 || index >= TOTAL || index === current || isAnimating) return;
+    const noAnim = (current === 1 && index === 2) || (current === 2 && index === 1);
     isAnimating = true;
     current = index;
+    if (noAnim) track.style.transition = 'none';
     track.style.transform = `translateX(${-current * 100}%)`;
     counter.textContent = `${current + 1} / ${TOTAL}`;
     progress.style.width = `${((current + 1) / TOTAL) * 100}%`;
     dots.forEach((d, i) => d.classList.toggle('active', i === current));
-    setTimeout(() => { isAnimating = false; }, 460);
+    if (noAnim) {
+      requestAnimationFrame(() => { track.style.transition = ''; isAnimating = false; });
+    } else {
+      setTimeout(() => { isAnimating = false; }, 460);
+    }
   }
 
   function next() { goTo(current + 1); }

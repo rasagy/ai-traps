@@ -58,7 +58,7 @@ Painter credit: Woodcut by Jost Amman (1568)
 - Accountability | No one is responsible for anything. | 2
 
 ---
-# "Why does everything look, sound, & even feel the same?" [layout: quote] [accent: output]
+# "Have you noticed that everything has started to look, sound, & even feel the same?" [layout: quote] [accent: output]
 
 ---
 # Output Risks [layout: columns] [accent: output] [cols: 3]
@@ -75,7 +75,7 @@ Assumes a similar, generic audience every time.
 Numbers that were never real.
 
 ---
-# "When did you last start from a blank page, and took your time to solve something?" [layout: quote] [accent: process]
+# "Have you skipped starting with a blank page, and gone straight to editing an AI generated draft?" [layout: quote] [accent: process]
 
 ---
 # Process Distortion [layout: columns] [accent: process] [cols: 4]
@@ -95,7 +95,7 @@ Focus shifts from designing to improving prompts.
 Done fast isn't done well.
 
 ---
-# "If it looks right, does that mean it is right?" [layout: quote] [accent: overtrust]
+# "Have you trusted an AI output because it looked right?" [layout: quote] [accent: overtrust]
 
 ---
 # Overtrust [layout: columns] [accent: overtrust] [cols: 4]
@@ -109,7 +109,7 @@ Highest confidence is in areas you know the least.
 Trusting machine to be always right.
 
 ### The "Looks Right" Trap
-You recognise the style. You didn't check the numbers.
+Familiar isn't the same as accurate.
 
 ### Sycophantic Confirmation
 It just tells you what you want.
@@ -137,7 +137,7 @@ Muscles you stopped using fade away.
 Forgetting you can start from nothing.
 
 ---
-# "If AI made the mistake, who should pay the price?" [layout: quote] [accent: accountability]
+# "Have you blamed AI for a mistake that you should have caught?" [layout: quote] [accent: accountability]
 
 ---
 # Accountability [layout: columns] [accent: accountability] [cols: 2]
@@ -145,15 +145,10 @@ Forgetting you can start from nothing.
 No one is responsible for anything.
 
 ### The Black Box Excuse
-Someone still signs off. That's you.
+"AI did it" isn't a defence.
 
 ### Attribution Erosion
 Losing track of whose idea it was.
-
----
-# "People need new tools to work with rather than tools that 'work' for them." [layout: quote] [accent: ink] [bg: tailor.jpg] [bg-offset: 10%]
-— Ivan Illich (Tools for Conviviality, 1973)
-Painter credit: Woodcut by Jost Amman (1568)
 
 ---
 # AI Traps [layout: overview] [accent: deskilling]
@@ -164,6 +159,17 @@ Painter credit: Woodcut by Jost Amman (1568)
 - Overtrust | You believe AI more than you should. | 4
 - Deskilling | You lose abilities you need. | 3
 - Accountability | No one is responsible for anything. | 2
+
+---
+# [layout: shot] [accent: ink] [img: ai-traps-screenshot.png]
+
+---
+# [layout: shot] [accent: ink] [img: ai-traps-screenshot-2.png]
+
+---
+# "People need new tools to work with rather than tools that 'work' for them." [layout: quote] [accent: ink] [bg: tailor.jpg] [bg-offset: 10%]
+— Ivan Illich (Tools for Conviviality, 1973)
+Painter credit: Woodcut by Jost Amman (1568)
 
 ---
 # rasagy.in/ai-traps [layout: closing] [accent: ink]

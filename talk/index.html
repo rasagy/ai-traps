@@ -108,6 +108,24 @@
       width: 100%;
     }
 
+    /* ── Screenshot slide ── */
+    .slide--shot .slide__body {
+      max-width: none;
+      padding: clamp(1rem, 2.5vh, 2rem) clamp(1rem, 3vw, 3rem);
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .slide--shot .shot-img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
     /* ── Navigation dots ── */
     .nav-dots {
       position: fixed;
@@ -760,8 +778,10 @@
   <button class="dot" aria-label="Slide 14: Deskilling"></button>
   <button class="dot" aria-label="Slide 15: Quote: Accountability"></button>
   <button class="dot" aria-label="Slide 16: Accountability"></button>
+  <button class="dot" aria-label="Slide 20: AI Traps overview recap"></button>
+  <button class="dot" aria-label="Slide 21: AI Traps site screenshot"></button>
+  <button class="dot" aria-label="Slide 22: AI Traps site screenshot, trap detail"></button>
   <button class="dot" aria-label="Slide 17: Ivan Illich quote"></button>
-  <button class="dot" aria-label="Slide 21: AI Traps overview recap"></button>
   <button class="dot" aria-label="Slide 18: Closing"></button>
 </nav>
 
@@ -1005,7 +1025,7 @@
       <div class="stripe" style="--accent: var(--cat-output)"></div>
       <div class="slide__body">
         <blockquote>
-          <p class="quote-text">&ldquo;Why does everything look, sound, &amp; even feel the same?&rdquo;</p>
+          <p class="quote-text">&ldquo;Have you noticed that everything has started to look, sound, &amp; even feel the same?&rdquo;</p>
         </blockquote>
       </div>
     </section>
@@ -1038,7 +1058,7 @@
       <div class="stripe" style="--accent: var(--cat-process)"></div>
       <div class="slide__body">
         <blockquote>
-          <p class="quote-text">&ldquo;When did you last start from a blank page, and took your time to solve something?&rdquo;</p>
+          <p class="quote-text">&ldquo;Have you skipped starting with a blank page, and gone straight to editing an AI generated draft?&rdquo;</p>
         </blockquote>
       </div>
     </section>
@@ -1075,7 +1095,7 @@
       <div class="stripe" style="--accent: var(--cat-overtrust)"></div>
       <div class="slide__body">
         <blockquote>
-          <p class="quote-text">&ldquo;If it looks right, does that mean it is right?&rdquo;</p>
+          <p class="quote-text">&ldquo;Have you trusted an AI output because it looked right?&rdquo;</p>
         </blockquote>
       </div>
     </section>
@@ -1097,7 +1117,7 @@
           </div>
           <div class="col-item">
             <h3 class="col-title">The &ldquo;Looks Right&rdquo; Trap</h3>
-            <p class="col-body">You recognise the style. You didn&rsquo;t check the numbers.</p>
+            <p class="col-body">Familiar isn&rsquo;t the same as accurate.</p>
           </div>
           <div class="col-item">
             <h3 class="col-title">Sycophantic Confirmation</h3>
@@ -1161,7 +1181,7 @@
       <div class="stripe" style="--accent: var(--cat-accountability)"></div>
       <div class="slide__body">
         <blockquote>
-          <p class="quote-text">&ldquo;If AI made the mistake, who should pay the price?&rdquo;</p>
+          <p class="quote-text">&ldquo;Have you blamed AI for a mistake that you should have caught?&rdquo;</p>
         </blockquote>
       </div>
     </section>
@@ -1175,7 +1195,7 @@
         <div class="col-grid" data-cols="2" style="--accent: var(--cat-accountability)">
           <div class="col-item">
             <h3 class="col-title">The Black Box Excuse</h3>
-            <p class="col-body">Someone still signs off. That&rsquo;s you.</p>
+            <p class="col-body">&ldquo;AI did it&rdquo; isn&rsquo;t a defence.</p>
           </div>
           <div class="col-item">
             <h3 class="col-title">Attribution Erosion</h3>
@@ -1185,24 +1205,8 @@
       </div>
     </section>
 
-    <!-- ── SLIDE 16: QUOTE — ILLICH ── -->
-    <section class="slide slide--quote" aria-label="Slide 16: Ivan Illich quote">
-      <div class="stripe" style="--accent: var(--ink)"></div>
-      <div class="slide-bg"><img src="tailor.jpg" alt="" style="transform: translateY(10%)"></div>
-      <span class="slide-bg-attr">Woodcut by Jost Amman (1568)</span>
-      <div class="slide__body">
-        <blockquote>
-          <p class="quote-text">&ldquo;People need new tools to work with rather than tools that &lsquo;work&rsquo; for them.&rdquo;</p>
-          <footer class="quote-attr">
-            — Ivan Illich<br>
-            <span style="color:#BBB">Tools for Conviviality, 1973</span>
-          </footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- ── SLIDE 21: TRAPS OVERVIEW (RECAP) ── -->
-    <section class="slide slide--overview" aria-label="Slide 21: AI Traps overview recap">
+    <!-- ── SLIDE 20: TRAPS OVERVIEW (RECAP) ── -->
+    <section class="slide slide--overview" aria-label="Slide 20: AI Traps overview recap">
       <div class="stripe" style="--accent: var(--cat-deskilling)"></div>
       <div class="slide__body">
         <p class="overview-intro">
@@ -1254,6 +1258,38 @@
       </div>
     </section>
 
+    <!-- ── SLIDE 21: PROJECT SCREENSHOT 1 ── -->
+    <section class="slide slide--shot" aria-label="Slide 21: AI Traps site screenshot">
+      <div class="stripe" style="--accent: var(--ink)"></div>
+      <div class="slide__body">
+        <img class="shot-img" src="ai-traps-screenshot.png" alt="Screenshot of the AI Traps website">
+      </div>
+    </section>
+
+    <!-- ── SLIDE 22: PROJECT SCREENSHOT 2 ── -->
+    <section class="slide slide--shot" aria-label="Slide 22: AI Traps site screenshot, trap detail">
+      <div class="stripe" style="--accent: var(--ink)"></div>
+      <div class="slide__body">
+        <img class="shot-img" src="ai-traps-screenshot-2.png" alt="Screenshot of an AI Traps trap detail panel">
+      </div>
+    </section>
+
+    <!-- ── SLIDE 16: QUOTE — ILLICH ── -->
+    <section class="slide slide--quote" aria-label="Slide 16: Ivan Illich quote">
+      <div class="stripe" style="--accent: var(--ink)"></div>
+      <div class="slide-bg"><img src="tailor.jpg" alt="" style="transform: translateY(10%)"></div>
+      <span class="slide-bg-attr">Woodcut by Jost Amman (1568)</span>
+      <div class="slide__body">
+        <blockquote>
+          <p class="quote-text">&ldquo;People need new tools to work with rather than tools that &lsquo;work&rsquo; for them.&rdquo;</p>
+          <footer class="quote-attr">
+            — Ivan Illich<br>
+            <span style="color:#BBB">Tools for Conviviality, 1973</span>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
     <!-- ── SLIDE 17: URL / CLOSING ── -->
     <section class="slide slide--closing" aria-label="Slide 5: URL and social">
       <div class="stripe" style="--accent: var(--ink)"></div>
@@ -1288,7 +1324,7 @@
   const tapPrev   = document.getElementById('tap-prev');
   const tapNext   = document.getElementById('tap-next');
 
-  const TOTAL = 22;
+  const TOTAL = 24;
   let current = 0;
   let isAnimating = false;
 

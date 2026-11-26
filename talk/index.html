@@ -232,7 +232,7 @@
 
     .timeline-item {
       display: flex;
-      align-items: baseline;
+      align-items: flex-start;
       gap: 1rem;
       padding: 0.5rem 0;
       position: relative;
@@ -257,7 +257,8 @@
     .timeline-year {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      line-height: 1.4;
       color: var(--ink-dim);
       min-width: 5ch;
       flex-shrink: 0;
@@ -269,9 +270,9 @@
 
     .timeline-event {
       font-family: var(--font-body);
-      font-size: clamp(1.275rem, 2.25vw, 1.5rem);
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
       color: var(--ink-dim);
-      line-height: 1.5;
+      line-height: 1.4;
     }
 
     .timeline-item.current .timeline-event {
@@ -337,6 +338,39 @@
     /* ───────────────────────────────────────────
        SLIDE 3 — QUOTE
     ─────────────────────────────────────────── */
+    .slide--quote .slide-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide--quote .slide__body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide--quote .slide-bg-attr {
+      position: absolute;
+      bottom: clamp(1rem, 2.5vh, 1.75rem);
+      right: clamp(1rem, 2.5vw, 2rem);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: #fff;
+      opacity: 0.5;
+      z-index: 1;
+      letter-spacing: 0.04em;
+    }
+
+    .slide--quote .slide-bg img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.3;
+    }
+
     .slide--quote .slide__body {
       justify-content: center;
       text-align: left;
@@ -355,7 +389,7 @@
     .quote-attr {
       font-family: var(--font-body);
       font-size: clamp(1.2rem, 1.8vw, 1.4rem);
-      color: var(--ink-dim);
+      color: #CCC;
       line-height: 1.5;
     }
 
@@ -687,8 +721,10 @@
   <button class="dot active" aria-label="Slide 1: Title"></button>
   <button class="dot" aria-label="Slide 2: AI spectrum question"></button>
   <button class="dot" aria-label="Slide 3: AI spectrum positions"></button>
-  <button class="dot" aria-label="Slide 4: About Rasagy"></button>
-  <button class="dot" aria-label="Slide 5: Quote: Thoreau"></button>
+  <button class="dot" aria-label="Slide 4: About Rasagy intro"></button>
+  <button class="dot" aria-label="Slide 5: About Rasagy"></button>
+  <button class="dot" aria-label="Slide 6: About Rasagy continued"></button>
+  <button class="dot" aria-label="Slide 7: Quote: Thoreau"></button>
   <button class="dot" aria-label="Slide 6: Traps overview"></button>
   <button class="dot" aria-label="Slide 7: Quote: Output Risks"></button>
   <button class="dot" aria-label="Slide 8: Output Risks"></button>
@@ -696,6 +732,7 @@
   <button class="dot" aria-label="Slide 10: Process Distortion"></button>
   <button class="dot" aria-label="Slide 11: Quote: Overtrust"></button>
   <button class="dot" aria-label="Slide 12: Overtrust"></button>
+  <button class="dot" aria-label="Thomas Paine quote"></button>
   <button class="dot" aria-label="Slide 13: Quote: Deskilling"></button>
   <button class="dot" aria-label="Slide 14: Deskilling"></button>
   <button class="dot" aria-label="Slide 15: Quote: Accountability"></button>
@@ -775,8 +812,37 @@
       </div>
     </section>
 
-    <!-- ── SLIDE 4: BIO ── -->
-    <section class="slide slide--bio" aria-label="Slide 3: About Rasagy">
+    <!-- ── SLIDE 4: BIO (2016–20 only) ── -->
+    <section class="slide slide--bio" aria-label="Slide 4: About Rasagy intro">
+      <div class="stripe" style="--accent: var(--cat-output)"></div>
+      <div class="slide__body">
+        <h2 class="slide-heading">Hi,<br>I'm Rasagy.</h2>
+        <nav class="timeline" aria-label="Timeline">
+          <div class="timeline-item">
+            <span class="timeline-year">2016–20</span>
+            <span class="timeline-event">Designed data products powered by ML &amp; AI</span>
+          </div>
+          <div class="timeline-item" style="opacity:0.3">
+            <span class="timeline-year">2021</span>
+          </div>
+          <div class="timeline-item" style="opacity:0.3">
+            <span class="timeline-year">2022</span>
+          </div>
+          <div class="timeline-item" style="opacity:0.3">
+            <span class="timeline-year">2023</span>
+          </div>
+          <div class="timeline-item" style="opacity:0.3">
+            <span class="timeline-year">2025</span>
+          </div>
+          <div class="timeline-item" style="opacity:0.3">
+            <span class="timeline-year">2026</span>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ── SLIDE 5: BIO (partial) ── -->
+    <section class="slide slide--bio" aria-label="Slide 4: About Rasagy">
       <div class="stripe" style="--accent: var(--cat-output)"></div>
       <div class="slide__body">
         <h2 class="slide-heading">Hi,<br>I'm Rasagy.</h2>
@@ -795,11 +861,43 @@
           </div>
           <div class="timeline-item">
             <span class="timeline-year">2023</span>
-            <span class="timeline-event">Won an AI hackathon, but stayed Anti-AI for creative output</span>
+            <span class="timeline-event">Won AI hackathon, but stayed anti-AI</span>
+          </div>
+          <div class="timeline-item" style="opacity:0.3">
+            <span class="timeline-year">2025</span>
+          </div>
+          <div class="timeline-item" style="opacity:0.3">
+            <span class="timeline-year">2026</span>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ── SLIDE 5: BIO (full) ── -->
+    <section class="slide slide--bio" aria-label="Slide 5: About Rasagy continued">
+      <div class="stripe" style="--accent: var(--cat-output)"></div>
+      <div class="slide__body">
+        <h2 class="slide-heading">Hi,<br>I'm Rasagy.</h2>
+        <nav class="timeline" aria-label="Timeline">
+          <div class="timeline-item">
+            <span class="timeline-year">2016–20</span>
+            <span class="timeline-event">Designed data products powered by ML &amp; AI</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2021</span>
+            <span class="timeline-event">Amused by new AI tools</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2022</span>
+            <span class="timeline-event">Anti-AI for image creation</span>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2023</span>
+            <span class="timeline-event">Won AI hackathon, but stayed anti-AI</span>
           </div>
           <div class="timeline-item">
             <span class="timeline-year">2025</span>
-            <span class="timeline-event">AI-powered art installation collab, exhibited at Kochi Biennale</span>
+            <span class="timeline-event">Exhibited AI art installation for Kochi Biennale</span>
           </div>
           <div class="timeline-item current">
             <span class="timeline-year">2026</span>
@@ -812,12 +910,14 @@
     <!-- ── SLIDE 3: QUOTE ── -->
     <section class="slide slide--quote" aria-label="Slide 3: Thoreau quote">
       <div class="stripe" style="--accent: var(--cat-process)"></div>
+      <div class="slide-bg"><img src="blacksmith.jpg" alt=""></div>
+      <span class="slide-bg-attr">Woodcut by Jost Amman (1568)</span>
       <div class="slide__body">
         <blockquote>
           <p class="quote-text">&ldquo;But lo!<br>Men have become the tools of their tools.&rdquo;</p>
           <footer class="quote-attr">
             — Henry David Thoreau<br>
-            <span style="color:var(--ink-faint)">Walden, 1854</span>
+            <span style="color:#BBB">Walden, 1854</span>
           </footer>
         </blockquote>
       </div>
@@ -984,6 +1084,22 @@
     </section>
 
     <!-- ── SLIDE 12: QUOTE — DESKILLING ── -->
+    <!-- ── SLIDE: THOMAS PAINE QUOTE ── -->
+    <section class="slide slide--quote" aria-label="Thomas Paine quote">
+      <div class="stripe" style="--accent: var(--cat-deskilling)"></div>
+      <div class="slide-bg"><img src="prince.jpg" alt="" style="transform: translateY(10%)"></div>
+      <span class="slide-bg-attr">Woodcut by Leonhard Beck (1516)</span>
+      <div class="slide__body">
+        <blockquote>
+          <p class="quote-text">&ldquo;They admired the feathers and forgot the dying bird.&rdquo;</p>
+          <footer class="quote-attr">
+            — Thomas Paine<br>
+            <span style="color:#BBB">Rights of Man, 1791</span>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
     <section class="slide slide--quote" aria-label="Slide 12: Deskilling question">
       <div class="stripe" style="--accent: var(--cat-deskilling)"></div>
       <div class="slide__body">
@@ -1048,12 +1164,14 @@
     <!-- ── SLIDE 16: QUOTE — ILLICH ── -->
     <section class="slide slide--quote" aria-label="Slide 16: Ivan Illich quote">
       <div class="stripe" style="--accent: var(--ink)"></div>
+      <div class="slide-bg"><img src="tailor.jpg" alt="" style="transform: translateY(10%)"></div>
+      <span class="slide-bg-attr">Woodcut by Jost Amman (1568)</span>
       <div class="slide__body">
         <blockquote>
           <p class="quote-text">&ldquo;People need new tools to work with rather than tools that &lsquo;work&rsquo; for them.&rdquo;</p>
           <footer class="quote-attr">
             — Ivan Illich<br>
-            <span style="color:var(--ink-faint)">Tools for Conviviality, 1973</span>
+            <span style="color:#BBB">Tools for Conviviality, 1973</span>
           </footer>
         </blockquote>
       </div>
@@ -1093,13 +1211,15 @@
   const tapPrev   = document.getElementById('tap-prev');
   const tapNext   = document.getElementById('tap-next');
 
-  const TOTAL = 18;
+  const TOTAL = 21;
   let current = 0;
   let isAnimating = false;
 
   function goTo(index) {
     if (index < 0 || index >= TOTAL || index === current || isAnimating) return;
-    const noAnim = (current === 1 && index === 2) || (current === 2 && index === 1);
+    const noAnim = (current === 1 && index === 2) || (current === 2 && index === 1)
+                || (current === 3 && index === 4) || (current === 4 && index === 3)
+                || (current === 4 && index === 5) || (current === 5 && index === 4);
     isAnimating = true;
     current = index;
     if (noAnim) track.style.transition = 'none';

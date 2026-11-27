@@ -154,11 +154,11 @@ Losing track of whose idea it was.
 # AI Traps [layout: overview] [accent: deskilling]
 **16 traps**, across 5 layers, for anyone designing with AI:
 
-- Output Risks | Share specific context to prevent slop, and double check the details. | 3
-- Process Distortion | Treat the first draft as one option, and don’t mistake fast for finished. | 4
-- Overtrust | Ask for pushback instead of agreement, and verify hardest where you know least. | 4
-- Deskilling | Keep practising the skills you delegate, and start from a blank page sometimes. | 3
-- Accountability | Own the output as your own work, and track whose idea came from where. | 2
+- Output Risks | Share specific context to prevent slop, & double check the details. | 3
+- Process Distortion | Treat the first draft as one option, & keep designing. | 4
+- Overtrust | Ask for pushback, & verify where you know least. | 4
+- Deskilling | Practise what you delegate, & don’t fear a blank page. | 3
+- Accountability | Own the output, & track whose idea it was. | 2
 
 ---
 # [layout: shot] [accent: ink] [img: ai-traps-screenshot.png]
